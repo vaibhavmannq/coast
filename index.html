@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta name="robots" content="noindex, nofollow" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Vaibhav Mann. A night's walk through a coast, drawn live; portfolio in progress." />
@@ -15,9 +14,11 @@
     <!-- owner, s33: the name and line hidden while the views are judged; back in M9 (?name=on shows them) -->
     <script>
       if (new URLSearchParams(location.search).get('name') !== 'on') document.documentElement.classList.add('no-masthead');
+      // L13 (s45): the loading screen is on from the first paint (`?ld=off` skips it; boot.ts drops it with no GPU path)
+      if (new URLSearchParams(location.search).get('ld') !== 'off') document.documentElement.dataset.ld = 'on';
     </script>
-    <script type="module" crossorigin src="/coast/assets/index-Dtwuo6dV.js"></script>
-    <link rel="stylesheet" crossorigin href="/coast/assets/index-RBci_ObJ.css">
+    <script type="module" crossorigin src="/coast/assets/index-D4qHoyMg.js"></script>
+    <link rel="stylesheet" crossorigin href="/coast/assets/index-C1eFm-IB.css">
   </head>
   <body>
     <div class="poster" id="poster" aria-hidden="true"></div>
@@ -31,8 +32,6 @@
         <p id="line">I build quiet, moonlit things for the web.</p>
         <span class="hairline" id="hairline" aria-hidden="true"></span>
       </header>
-      <div class="room-glow" id="room-glow" aria-hidden="true"><div></div></div>
-      <p class="room-hint" id="room-hint">Tap, click or press Enter to light the lantern</p>
       <p class="place" id="place" aria-live="polite"></p>
       <nav class="rail" id="rail" aria-label="Places"></nav>
       <div class="spots" id="spots" hidden>
@@ -47,6 +46,34 @@
       <div class="spots" id="lantern-twins" hidden></div>
       <button class="ride" id="ride" type="button" hidden>Next · <span class="ride__to"></span> <span aria-hidden="true">↓</span></button>
     </div>
+
+    <!-- L13 (s45): the loading screen, HTML and CSS only (no GPU); shown when <html data-ld> is set; src/loading/screen.ts -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="ld-still"></div>
+      <div class="ld-title">
+        <p class="ld-eyebrow">from golden hour to sunrise</p>
+        <h2 class="ld-name" id="ld-name">Where the Light Goes</h2>
+      </div>
+      <p class="ld-note"><span class="ld-note-text">lighting the coast</span> <span class="ld-pct" data-ld-pct>0</span></p>
+      <span class="ld-bar"></span>
+    </div>
+    <script>
+      // the title leaves letter by letter: one span per letter, its index for the stagger
+      (function () {
+        var h = document.getElementById('ld-name');
+        if (!h || !document.documentElement.dataset.ld) return;
+        var t = h.textContent;
+        h.setAttribute('aria-label', t);
+        h.textContent = '';
+        for (var i = 0; i < t.length; i++) {
+          var s = document.createElement('span');
+          s.textContent = t[i] === ' ' ? ' ' : t[i];
+          s.style.setProperty('--i', i);
+          s.setAttribute('aria-hidden', 'true');
+          h.appendChild(s);
+        }
+      })();
+    </script>
 
     <div class="track" id="track" aria-hidden="true"></div>
   </body>
