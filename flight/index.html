@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Vaibhav Mann. A night's walk through a coast, drawn live; portfolio in progress." />
+    <meta name="theme-color" content="#1a1220" />
+    <link rel="icon" type="image/svg+xml" href="/coast/flight/favicon.svg" />
+    <link rel="preload" href="/coast/flight/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/coast/flight/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- stage A starts with the manifest (plan M8 Task 10): fetched with the page, not after the script runs -->
+    <link rel="preload" href="/coast/flight/world/manifest.json" as="fetch" crossorigin />
+    <title>Vaibhav Mann</title>
+    <!-- owner, s33: the name and line hidden while the views are judged; back in M9 (?name=on shows them) -->
+    <script>
+      if (new URLSearchParams(location.search).get('name') !== 'on') document.documentElement.classList.add('no-masthead');
+      // L13 (s45): the loading screen is on from the first paint (`?ld=off` skips it; boot.ts drops it with no GPU path)
+      if (new URLSearchParams(location.search).get('ld') !== 'off') document.documentElement.dataset.ld = 'on';
+    </script>
+    <script type="module" crossorigin src="/coast/flight/assets/index-BuJaVevV.js"></script>
+    <link rel="stylesheet" crossorigin href="/coast/flight/assets/index-CRZf4Kxq.css">
+  </head>
+  <body>
+    <div class="poster" id="poster" aria-hidden="true"></div>
+    <div class="world" id="world" aria-hidden="true"></div>
+    <div class="stills" id="stills" aria-hidden="true"></div>
+    <div class="veil" id="veil" aria-hidden="true"></div>
+
+    <div class="stage" id="stage">
+      <header class="masthead">
+        <h1 id="name">Vaibhav Mann</h1>
+        <p id="line">I build quiet, moonlit things for the web.</p>
+        <span class="hairline" id="hairline" aria-hidden="true"></span>
+      </header>
+      <p class="place" id="place" aria-live="polite"></p>
+      <nav class="rail" id="rail" aria-label="Places"></nav>
+      <div class="spots" id="spots" hidden>
+        <button class="spot" type="button" data-spot="water-edge">Walk down to the water's edge</button>
+        <button class="spot" type="button" data-spot="lantern">Kneel by the lantern</button>
+        <button class="spot" type="button" data-spot="flowers" hidden>Lie down in the flowers</button>
+        <button class="spot" type="button" data-spot="cliff-edge" hidden>Step to the edge</button>
+        <button class="spot" type="button" data-spot="shallows" hidden>Wade into the shallows</button>
+        <button class="spot" type="button" data-spot="rim" hidden>Walk along the rim</button>
+        <button class="spot" type="button" data-spot="flats" hidden>Wade out into the flats</button>
+      </div>
+      <div class="spots" id="lantern-twins" hidden></div>
+      <button class="ride" id="ride" type="button" hidden>Next · <span class="ride__to"></span> <span aria-hidden="true">↓</span></button>
+    </div>
+
+    <!-- L13 (s45): the loading screen, HTML and CSS only (no GPU); shown when <html data-ld> is set; src/loading/screen.ts -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="ld-still"></div>
+      <div class="ld-title">
+        <p class="ld-eyebrow">from golden hour to sunrise</p>
+        <h2 class="ld-name" id="ld-name">Where the Light Goes</h2>
+      </div>
+      <p class="ld-note"><span class="ld-note-text">lighting the coast</span> <span class="ld-pct" data-ld-pct>0</span></p>
+      <span class="ld-bar"></span>
+    </div>
+    <script>
+      // the title leaves letter by letter: one span per letter, its index for the stagger
+      (function () {
+        var h = document.getElementById('ld-name');
+        if (!h || !document.documentElement.dataset.ld) return;
+        var t = h.textContent;
+        h.setAttribute('aria-label', t);
+        h.textContent = '';
+        for (var i = 0; i < t.length; i++) {
+          var s = document.createElement('span');
+          s.textContent = t[i] === ' ' ? ' ' : t[i];
+          s.style.setProperty('--i', i);
+          s.setAttribute('aria-hidden', 'true');
+          h.appendChild(s);
+        }
+      })();
+    </script>
+
+    <div class="track" id="track" aria-hidden="true"></div>
+  </body>
+</html>
